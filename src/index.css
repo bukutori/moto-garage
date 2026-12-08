@@ -1,5 +1,56 @@
 @import "tailwindcss";
 
+:root {
+  font-family:
+    "Microsoft JhengHei", "PingFang TC", "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root.light-theme {
+  color-scheme: light;
+}
+
+html {
+  min-width: 320px;
+  background: var(--color-zinc-950);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-zinc-950);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+img {
+  display: block;
+}
+
 /* 白天模式：將深色 zinc 變數對應為淺色系，全站元件自動同步切換 */
 .light-theme {
   --color-zinc-950: #f4f4f5; /* 主背景：柔和淺灰白 */
