@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* 白天模式：將深色 zinc 變數對應為淺色系，全站元件自動同步切換 */
+.light-theme {
+  --color-zinc-950: #f4f4f5; /* 主背景：柔和淺灰白 */
+  --color-zinc-900: #ffffff; /* 卡片與彈窗背景：純白 */
+  --color-zinc-800: #e4e4e7; /* 邊框與次要按鈕底色 */
+  --color-zinc-700: #d4d4d8; /* 輸入框邊框與 hover 底色 */
+  --color-zinc-600: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-400: #52525b; /* 次要說明文字 */
+  --color-zinc-300: #3f3f46; /* 標籤文字 */
+  --color-zinc-200: #27272a; /* 一般內文 */
+  --color-zinc-100: #18181b; /* 主標題深黑字 */
+  --color-amber-300: #b45309; /* 辨識重點文字在白底上改深琥珀色更清楚 */
+}
