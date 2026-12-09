@@ -13,9 +13,18 @@ interface BikeCardProps {
 }
 
 const LICENSE_BADGE: Record<LicenseClass, { text: string; style: string }> = {
-  white: { text: '⚪ 白牌', style: 'bg-white text-black border border-zinc-300' },
-  yellow: { text: '🟡 黃牌', style: 'bg-amber-400 text-black' },
-  red: { text: '🔴 紅牌', style: 'bg-rose-600 text-white' },
+  white: {
+    text: '白牌',
+    style: 'bg-[#EDF3FA] text-[#1E293B] border border-[#C7D5E5]',
+  },
+  yellow: {
+    text: '黃牌',
+    style: 'bg-[#ECD38A] text-[#1E293B] border border-[#D4B86A]',
+  },
+  red: {
+    text: '紅牌',
+    style: 'bg-[#D9524F] text-white border border-[#C24340]',
+  },
 };
 
 export const BikeCard: React.FC<BikeCardProps> = ({
@@ -27,7 +36,6 @@ export const BikeCard: React.FC<BikeCardProps> = ({
   onDelete,
   onPreview,
 }) => {
-  // 整合 variants 與舊版 imageUrl
   const variants: BikeVariant[] =
     bike.variants && bike.variants.length > 0
       ? bike.variants
@@ -52,17 +60,17 @@ export const BikeCard: React.FC<BikeCardProps> = ({
 
   return (
     <div
-      className={`group rounded-2xl bg-zinc-900 border transition overflow-hidden flex flex-col ${
+      className={`group rounded-2xl bg-white border transition overflow-hidden flex flex-col ${
         isSelectedForCompare
-          ? 'border-amber-400 ring-2 ring-amber-400/30'
-          : 'border-zinc-800 hover:border-zinc-700'
+          ? 'border-[#526071] ring-2 ring-[#94A3B8]/50'
+          : 'border-[#CBD2DC] hover:border-[#8E9BAE]'
       }`}
     >
       {/* 圖片區：圖鑑模式點開大圖檢視，編輯模式點開修改表單 */}
       <div
         onClick={handleImageClick}
         title={mode === 'edit' ? '點擊編輯車輛與補圖' : '點擊檢視大圖與詳細認車資訊'}
-        className="relative aspect-[16/10] w-full bg-zinc-950 flex items-center justify-center overflow-hidden cursor-pointer"
+        className="relative aspect-[16/10] w-full bg-[#ECEFF3] flex items-center justify-center overflow-hidden cursor-pointer"
       >
         {displayImage ? (
           <img
@@ -71,15 +79,15 @@ export const BikeCard: React.FC<BikeCardProps> = ({
             className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
           />
         ) : (
-          <div className="flex flex-col items-center justify-center text-zinc-500 p-4 text-center">
+          <div className="flex flex-col items-center justify-center text-[#64748B] p-4 text-center">
             {mode === 'edit' ? (
               <>
-                <ImagePlus className="w-7 h-7 mb-1.5 text-amber-400/80" />
-                <span className="text-xs font-medium text-zinc-300">圖片預留區（點此補圖）</span>
+                <ImagePlus className="w-7 h-7 mb-1.5 text-[#526071]" />
+                <span className="text-xs font-medium text-[#334155]">圖片預留區（點此補圖）</span>
               </>
             ) : (
               <>
-                <Eye className="w-7 h-7 mb-1.5 text-zinc-600 group-hover:text-amber-400 transition" />
+                <Eye className="w-7 h-7 mb-1.5 text-[#64748B] group-hover:text-[#526071] transition" />
                 <span className="text-xs font-medium">尚無圖片（切換「編輯模式」可新增）</span>
               </>
             )}
@@ -88,12 +96,12 @@ export const BikeCard: React.FC<BikeCardProps> = ({
 
         {/* 左上級距標籤 */}
         <span
-          className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-xs font-bold shadow ${badge.style}`}
+          className={`absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${badge.style}`}
         >
           {badge.text} · {bike.displacementCc}cc
         </span>
 
-        {/* 右上：圖鑑模式顯示「加入比對」，編輯模式顯示「編輯中」提示 */}
+        {/* 右上：圖鑑模式顯示「加入比對」，編輯模式顯示「點擊編輯」提示 */}
         {mode === 'browse' ? (
           <button
             type="button"
@@ -101,23 +109,23 @@ export const BikeCard: React.FC<BikeCardProps> = ({
               e.stopPropagation();
               onToggleCompare(bike.id);
             }}
-            className={`absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-xs font-medium flex items-center gap-1 shadow transition cursor-pointer ${
+            className={`absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-xs font-medium flex items-center gap-1 transition cursor-pointer ${
               isSelectedForCompare
-                ? 'bg-amber-400 text-zinc-950'
-                : 'bg-zinc-900/85 text-zinc-200 hover:bg-zinc-800'
+                ? 'bg-[#526071] text-white'
+                : 'bg-white/95 text-[#334155] hover:bg-white border border-[#CBD2DC]'
             }`}
           >
             {isSelectedForCompare && <Check className="w-3.5 h-3.5" />}
             {isSelectedForCompare ? '已選比對' : '加入比對'}
           </button>
         ) : (
-          <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500 text-zinc-950 shadow">
+          <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#526071] text-white">
             點擊編輯
           </span>
         )}
       </div>
 
-      {/* 年式與配色快速切換列（若有設定多個顏色/年式） */}
+      {/* 年式與配色快速切換列 */}
       {variants.length > 0 && (
         <div className="px-4 pt-2.5 flex flex-wrap items-center gap-1.5">
           {variants.map((v, idx) => {
@@ -130,8 +138,8 @@ export const BikeCard: React.FC<BikeCardProps> = ({
                 onClick={() => setActiveIdx(idx)}
                 className={`px-2 py-0.5 rounded-md text-[11px] font-medium transition cursor-pointer border ${
                   isActive
-                    ? 'bg-amber-500/20 border-amber-500 text-amber-400'
-                    : 'bg-zinc-800/70 border-zinc-700/70 text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-[#DCE2EA] border-[#526071] text-[#1E293B]'
+                    : 'bg-[#ECEFF3] border-[#CBD2DC] text-[#475569] hover:text-[#1E293B]'
                 }`}
               >
                 {label}
@@ -144,79 +152,61 @@ export const BikeCard: React.FC<BikeCardProps> = ({
       {/* 卡片資訊 */}
       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between gap-2 text-xs text-zinc-400">
+          <div className="flex items-center justify-between gap-2 text-xs text-[#64748B]">
             <span>
               {bike.brand} {bike.series ? `／ ${bike.series}` : ''}
             </span>
-            <span className="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">{bike.bodyStyle}</span>
+            <span className="px-2 py-0.5 rounded bg-[#ECEFF3] text-[#334155] border border-[#CBD2DC]">
+              {bike.bodyStyle}
+            </span>
           </div>
 
-          <h3 className="text-lg font-bold text-zinc-100 leading-snug">{bike.model}</h3>
+          <h3 className="text-lg font-bold text-[#1E293B] leading-snug">{bike.model}</h3>
 
           {bike.visualCues && (
-            <p className="text-xs text-amber-300/90 leading-relaxed">
+            <p className="text-xs text-[#3F4B5A] leading-relaxed">
               辨識重點：{bike.visualCues}
             </p>
           )}
 
-          {bike.engineSound && <p className="text-xs text-zinc-400">引擎：{bike.engineSound}</p>}
+          {bike.engineSound && <p className="text-xs text-[#64748B]">引擎：{bike.engineSound}</p>}
 
-          {/* 售價資訊（有填才顯示） */}
           {(bike.newPriceWan || bike.usedPriceWan) && (
             <div className="flex flex-wrap gap-2 pt-0.5 text-xs">
               {bike.newPriceWan && (
-                <span className="px-2 py-0.5 rounded bg-zinc-800/90 text-zinc-200">
+                <span className="px-2 py-0.5 rounded bg-[#ECEFF3] text-[#334155] border border-[#CBD2DC]">
                   全新：{bike.newPriceWan} 萬
                 </span>
               )}
               {bike.usedPriceWan && (
-                <span className="px-2 py-0.5 rounded bg-zinc-800/90 text-zinc-300">
+                <span className="px-2 py-0.5 rounded bg-[#ECEFF3] text-[#334155] border border-[#CBD2DC]">
                   二手：{bike.usedPriceWan} 萬
                 </span>
               )}
             </div>
           )}
-
-          {bike.notes && (
-            <p className="text-xs text-zinc-400 bg-zinc-950/70 rounded-lg p-2 border border-zinc-800/80">
-              {bike.notes}
-            </p>
-          )}
         </div>
 
-        <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400">
-          <span>
-            {bike.seatHeightMm ? `座高 ${bike.seatHeightMm}mm` : '座高 —'}
-            {' · '}
-            {bike.wetWeightKg ? `重 ${bike.wetWeightKg}kg` : '車重 —'}
-          </span>
-
-          {mode === 'edit' ? (
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => onEdit(bike)}
-                className="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 flex items-center gap-1 transition cursor-pointer"
-              >
-                <Pencil className="w-3 h-3" />
-                <span>編輯</span>
-              </button>
-              <button
-                onClick={() => onDelete(bike.id)}
-                className="p-1.5 rounded-lg hover:bg-rose-950 text-rose-400 transition cursor-pointer"
-                title="刪除"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          ) : (
+        {mode === 'edit' && (
+          <div className="pt-2 border-t border-[#E2E7EE] flex items-center justify-end gap-2">
             <button
-              onClick={() => onPreview(bike, safeIdx)}
-              className="text-zinc-400 hover:text-amber-400 transition cursor-pointer"
+              type="button"
+              onClick={() => onEdit(bike)}
+              className="px-2.5 py-1 rounded-lg bg-[#ECEFF3] hover:bg-[#E2E7EE] border border-[#CBD2DC] text-xs text-[#334155] font-medium flex items-center gap-1 cursor-pointer transition"
             >
-              檢視詳情 →
+              <Pencil className="w-3.5 h-3.5" />
+              <span>編輯</span>
             </button>
-          )}
-        </div>
+            <button
+              type="button"
+              onClick={() => onDelete(bike.id)}
+              className="px-2.5 py-1 rounded-lg bg-[#FBEAE9] hover:bg-[#F5D6D4] border border-[#E5B5B2] text-xs text-[#B93835] font-medium flex items-center gap-1 cursor-pointer transition"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>刪除</span>
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
